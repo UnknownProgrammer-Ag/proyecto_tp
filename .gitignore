@@ -1,0 +1,6 @@
+# Ignorar compilación
+__pycache__/
+
+# Ignorar entorno
+.venv/
+
