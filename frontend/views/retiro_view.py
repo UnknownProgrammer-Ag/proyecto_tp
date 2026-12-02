@@ -320,14 +320,24 @@ class RetiroView(ctk.CTkFrame):
             self._aviso("La cantidad debe ser al menos 1", "err")
             return
         if cantidad > libro["ejemplares"]:
-            self._aviso(
-                f"Solo hay {libro['ejemplares']} ejemplares disponibles de '{libro['nombre']}'",
-                "err",
-            )
+            if libro["ejemplares"] >= MAX_EJEMPLARES_POR_LIBRO:
+                messagebox.showwarning(
+                    "Máximo de ejemplares",
+                    f"Máximo {MAX_EJEMPLARES_POR_LIBRO} ejemplares por libro",
+                    parent=self,
+                )
+            else:
+                messagebox.showerror(
+                    "Ejemplares insuficientes",
+                    f"Solo hay {libro['ejemplares']} ejemplares disponibles de '{libro['nombre']}'",
+                    parent=self,
+                )
             return
         if cantidad > MAX_EJEMPLARES_POR_LIBRO:
-            self._aviso(
-                f"Máximo {MAX_EJEMPLARES_POR_LIBRO} ejemplares por libro", "err"
+            messagebox.showwarning(
+                "Máximo de ejemplares",
+                f"Máximo {MAX_EJEMPLARES_POR_LIBRO} ejemplares por libro",
+                parent=self,
             )
             return
         if any(item["libro_id"] == libro["id"] for item in self.detalle):
